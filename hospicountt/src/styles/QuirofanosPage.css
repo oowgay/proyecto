@@ -1,227 +1,278 @@
-/* src/styles/QuirofanosPage.css - CÓDIGO CSS FINAL Y CONSOLIDADO */
+/* src/styles/QuirofanosPage.css */
 
-.quirofanos-page h1 {
-  color: var(--text-color);
-  margin-bottom: 30px;
+/* --- Layout Principal --- */
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #e2e8f0;
+}
+
+/* --- Header y Filtros --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
   font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* --- ESTILOS BASE DE TABLA --- */
-.quirofanos-table {
-  width: 100%;
-  border-collapse: collapse; 
-  background-color: var(--card-bg);
-  box-shadow: 0 5px 20px var(--shadow-color);
-  border-radius: 12px;
-  overflow: hidden; 
-  font-size: 15px;
+.filter-box {
+  background: #1e293b;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
-.quirofanos-table thead {
-  background-color: #FAFAFB;
-  color: #555;
-  font-size: 14px;
-  text-transform: uppercase;
-  font-weight: 700;
+.filter-box label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.quirofanos-table th,
-.quirofanos-table td {
-  padding: 18px 20px;
-  text-align: left;
-  border-bottom: 1px solid #EAEAEA;
-}
-
-.quirofanos-table tbody tr:hover {
-  background-color: #F4F7FC;
-}
-
-/* --- ESTILOS DE ESTADO Y BOTONES DE ACCIÓN --- */
-.status {
-  padding: 6px 12px;
-  border-radius: 15px;
+.filter-box select {
+  background: transparent;
+  border: none;
+  color: #38bdf8; /* Azul neón */
   font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+/* --- Paneles tipo Cristal (Glassmorphism) --- */
+.glass-panel {
+  background: #1e293b; /* Fallback */
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.form-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Formulario Compacto --- */
+.compact-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group.grow {
+  flex: 2; /* El nombre ocupa más espacio */
+}
+
+input, select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
   color: white;
-  font-size: 12px;
-  text-align: center;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Tabla Moderna --- */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e293b;
+  text-align: left;
+}
+
+.modern-table th {
+  background: #0f172a;
+  padding: 1rem 1.5rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #334155;
+}
+
+.modern-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+  color: #cbd5e1;
+}
+
+.modern-table tr:hover {
+  background: #334155; /* Highlight al pasar mouse */
+}
+
+/* --- Elementos Visuales --- */
+.highlight-text {
+  color: #38bdf8; /* Azul claro para el hospital */
+  font-weight: 500;
+}
+
+.icon-subtle { color: #64748b; margin-right: 8px; }
+.icon-tiny { font-size: 0.8em; margin-right: 5px; opacity: 0.7; }
+
+.fw-bold { font-weight: 600; }
+.text-light { color: #fff; }
+.text-right { text-align: right; }
+
+/* Badges */
+.badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
   display: inline-block;
 }
 
-.status-disponible { background-color: #2ECC71; } /* Verde */
-.status-ocupado { background-color: #E74C3C; } /* Rojo */
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
 
-/* Base del botón de acción */
-.btn-accion {
-  padding: 6px 12px;
+/* Botones de acción */
+.btn-icon {
+  background: transparent;
   border: none;
-  border-radius: 20px; 
-  color: white;
-  font-weight: bold;
-  font-size: 13px;
+  padding: 0.5rem;
+  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
-  min-width: 160px; /* Ancho fijo para toggle */
+  transition: background 0.2s;
+  font-size: 1rem;
+  margin-left: 0.5rem;
 }
 
-/* Estilo para el botón de toggle OCUPAR (rojo) */
-.btn-ocupar {
-  background-color: #e63946; 
+.btn-refresh { color: #94a3b8; }
+.btn-refresh:hover { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+.btn-danger { color: #94a3b8; }
+.btn-danger:hover { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #64748b;
+  font-style: italic;
 }
 
-/* Estilo para el botón de toggle LIBERAR (verde) */
-.btn-liberar {
-  background-color: #2a9d8f; 
-}
+/* ... (Todo tu CSS anterior) ... */
 
-.btn-ocupar:hover, .btn-liberar:hover {
-    transform: translateY(-1px);
-}
+/* --- RESPONSIVIDAD GENERAL (Tablet y Celular) --- */
+@media (max-width: 1024px) {
+  
+  /* Los formularios se apilan verticalmente */
+  .compact-form {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .compact-form .form-group {
+    width: 100%; /* Ocupan todo el ancho */
+  }
+  
+  .compact-form button {
+    width: 100%; /* Botón grande y fácil de tocar */
+    height: 50px; /* Más alto para dedos táctiles */
+  }
 
-/* --- Gestión Local (Header y Botón Añadir) --- */
-.local-management-header {
-    display: flex;
+  /* Header se acomoda */
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .filter-box {
+    width: 100%;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+  }
 }
 
-.local-management-header h2 {
-    margin: 0;
+/* --- RESPONSIVIDAD TABLET (Tablas) --- */
+/* En pantallas medianas, la tabla tiene scroll pero se ve completa */
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* Scroll horizontal suave */
+  -webkit-overflow-scrolling: touch; /* Scroll nativo en iOS */
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 }
 
-.btn-add-new {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-    border: none;
-    min-width: 0; /* Anula min-width para el botón corto */
+/* Ajuste de celdas para que no se rompan */
+.modern-table {
+  min-width: 600px; /* Forzamos un ancho mínimo para que no se aplaste */
 }
 
-.btn-add-new:hover {
-    background-color: #357ABD;
-}
-
-/* --- Botones de Ícono de Eliminar en la Tabla --- */
-.action-cell {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.btn-delete-icon {
-    background-color: transparent;
-    color: #E74C3C; /* Rojo de alerta */
-    border: 1px solid #E74C3C;
-    padding: 8px; 
-    min-width: 0;
-    width: 38px; /* Tamaño fijo para el círculo */
-    height: 38px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.btn-delete-icon:hover {
-    background-color: #E74C3C;
-    color: white;
-}
-
-/* --- ESTILOS PARA EL MODAL DE CONFIRMACIÓN --- */
-
-/* Fondo oscuro */
-.modal-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000; 
-}
-
-/* Contenido del modal */
-.modal-content {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    max-width: 450px;
-    width: 90%;
-    text-align: center;
-}
-
-.modal-content h3 {
-    color: #e63946; 
-    margin-top: 0;
-    margin-bottom: 15px;
-}
-
-.modal-content p {
-    font-size: 16px;
-    margin-bottom: 30px;
-}
-
-.modal-actions {
-    display: flex;
-    justify-content: space-around;
-    gap: 15px;
-    margin-top: 20px; 
-}
-
-/* Estilo para el botón de eliminar del MODAL */
-.btn-delete {
-    background-color: #E74C3C;
-    color: white;
-    min-width: 120px;
-}
-
-
-/* --- Estilos para el Formulario en el Modal (Arreglo de INPUTS) --- */
-.modal-content .input-group {
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-.modal-content .input-group label {
-    display: block; 
-    margin-bottom: 5px;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.modal-content .input-group input,
-.modal-content .input-group select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #DDD;
-    border-radius: 6px;
-    box-sizing: border-box; /* Fundamental para que el ancho sea 100% y no se desborde */
-}
-
-/* --- Estilos de Consulta en Red --- */
-.search-section {
-    background-color: var(--card-bg);
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px var(--shadow-color);
-    margin-bottom: 30px;
-}
-
-.search-form {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-.search-form select {
-    padding: 10px;
-    border-radius: 6px;
-    flex-grow: 1;
+/* --- RESPONSIVIDAD CELULAR EXTREMO (< 480px) --- */
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 1.5rem; /* Título más pequeño */
+  }
+  
+  /* Ocultar columnas menos importantes si quieres (Opcional) */
+  /* .modern-table th:nth-child(2), 
+     .modern-table td:nth-child(2) {
+       display: none; 
+     } */
+     
+  .btn-accion {
+    padding: 8px 10px; /* Botones táctiles un poco más grandes */
+  }
 }

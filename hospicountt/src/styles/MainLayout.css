@@ -1,11 +1,84 @@
 /* src/styles/MainLayout.css */
+
 .main-layout {
   display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  /* Fondo base para evitar huecos blancos */
+  background-color: #0f172a; 
 }
-.content {
-  flex-grow: 1; /* Ocupa el resto del espacio */
-  padding: 20px;
-  height: 100vh;
-  overflow-y: auto; /* Permite scroll si el contenido es largo */
-  background-color: #ecf0f1; /* Un gris muy claro */
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  /* CLAVE: Este margen debe ser IGUAL al ancho del Sidebar (260px) */
+  margin-left: 260px;
+  
+  /* El ancho es el 100% menos el espacio del menú */
+  width: calc(100% - 260px);
+  
+  /* Espaciado interno */
+  padding: 40px;
+  
+  /* Asegura que el fondo oscuro cubra toda la pantalla */
+  min-height: 100vh;
+  background-color: transparent; /* Deja ver el fondo "Grid" del body */
+  color: #f8fafc; /* Texto blanco suave */
+  
+  /* Animación suave si el menú cambia de tamaño */
+  transition: margin-left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.3s ease;
+}
+
+/* Botón de Menú (Solo visible en Móvil) */
+.mobile-menu-btn {
+  display: none; 
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1100;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  cursor: pointer;
+}
+
+/* Fondo oscuro (Overlay) para móvil */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7); /* Oscurece el fondo */
+  z-index: 999;
+  backdrop-filter: blur(3px);
+}
+
+/* --- ADAPTACIÓN A TABLETS Y CELULARES (< 1024px) --- */
+@media (max-width: 1024px) {
+  
+  .main-content {
+    /* En pantallas chicas, el menú se esconde, así que quitamos el margen */
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+    padding-top: 80px; /* Dejamos espacio arriba para el botón de menú */
+  }
+
+  /* Mostrar botón hamburguesa */
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mostrar overlay cuando el menú está abierto */
+  .sidebar-overlay.active {
+    display: block;
+  }
 }

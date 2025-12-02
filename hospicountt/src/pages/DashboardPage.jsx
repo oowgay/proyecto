@@ -1,156 +1,157 @@
-// src/pages/DashboardPage.jsx - DASHBOARD INTERACTIVO MULTI-HOSPITAL
-
 import React, { useState, useEffect } from 'react';
-import DashboardCard from '../components/DashboardCard';
 import '../styles/DashboardPage.css';
 import { fetchWithAuth } from '../utils/api';
-
-// Íconos
-import { FaHospital, FaHeartbeat, FaProcedures, FaTools, FaStethoscope, FaBuilding } from 'react-icons/fa';
+import { FaHospital, FaProcedures, FaHeartbeat, FaTools, FaCheckCircle, FaBuilding, FaPlus, FaTrashAlt } from 'react-icons/fa';
 
 function DashboardPage() {
-  // Estado para la lista de hospitales (Dropdown)
+  const [stats, setStats] = useState(null);
   const [hospitals, setHospitals] = useState([]);
-  const [selectedHospitalId, setSelectedHospitalId] = useState(null);
-  const [selectedHospitalName, setSelectedHospitalName] = useState('');
-
-  // Estado para las estadísticas
-  const [stats, setStats] = useState({
-    areasDisp: 0,
-    areasOcup: 0,
-    equiposDisp: 0,
-    equiposMaint: 0
-  });
+  const [selectedHospitalId, setSelectedHospitalId] = useState('');
   
-  const [loading, setLoading] = useState(true);
+  // Obtenemos el usuario para saber si es admin
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const isAdmin = user.rol === 'admin';
 
-  // 1. Cargar la lista de hospitales al iniciar
-  useEffect(() => {
-    const loadNetwork = async () => {
-      try {
-        const list = await fetchWithAuth('http://localhost:3001/api/network/hospitals');
-        setHospitals(list);
-        
-        // Por defecto, seleccionamos el primer hospital de la lista (o el nuestro si lo identificamos)
-        if (list.length > 0) {
-            setSelectedHospitalId(list[0].id);
-            setSelectedHospitalName(list[0].nombre_hospital);
-        }
-      } catch (error) {
-        console.error("Error cargando red:", error);
+  // Función para cargar la lista de hospitales
+  const loadHospitals = async () => {
+    try {
+      const list = await fetchWithAuth('http://localhost:3001/api/hospitales');
+      setHospitals(list);
+      
+      // Si no hay seleccionado o el actual ya no existe, seleccionar el primero
+      if (!selectedHospitalId && list.length > 0) {
+        setSelectedHospitalId(list[0].id);
+      } else if (list.length > 0 && !list.find(h => h.id == selectedHospitalId)) {
+        setSelectedHospitalId(list[0].id);
       }
-    };
-    loadNetwork();
-  }, []);
-
-  // 2. Cargar estadísticas cada vez que cambiamos de hospital
-  useEffect(() => {
-    if (!selectedHospitalId) return;
-
-    const loadStats = async () => {
-      setLoading(true);
-      try {
-        const data = await fetchWithAuth(`http://localhost:3001/api/dashboard/hospital/${selectedHospitalId}/stats`);
-        setStats(data);
-      } catch (error) {
-        console.error("Error cargando stats:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadStats();
-    
-    // Actualizar el nombre para el título
-    const hosp = hospitals.find(h => h.id == selectedHospitalId);
-    if (hosp) setSelectedHospitalName(hosp.nombre_hospital);
-
-  }, [selectedHospitalId, hospitals]);
-
-  // Manejador del selector
-  const handleHospitalChange = (e) => {
-      setSelectedHospitalId(e.target.value);
+    } catch (error) {
+      console.error("Error hospitales:", error);
+    }
   };
 
-  // Cálculos visuales
-  const totalAreas = stats.areasDisp + stats.areasOcup;
-  const totalEquipos = stats.equiposDisp + stats.equiposMaint;
+  useEffect(() => {
+    loadHospitals();
+  }, []);
+
+  // Cargar estadísticas
+  useEffect(() => {
+    if (!selectedHospitalId) return;
+    const loadStats = async () => {
+      try {
+        const data = await fetchWithAuth(`http://localhost:3001/api/dashboard?hospital_id=${selectedHospitalId}`);
+        setStats(data);
+      } catch (error) { console.error(error); }
+    };
+    loadStats();
+  }, [selectedHospitalId]);
+
+  // --- NUEVAS FUNCIONES ---
+
+  const handleCreateHospital = async () => {
+    const nombre = prompt("Ingrese el nombre del nuevo hospital:");
+    if (!nombre) return;
+    const direccion = prompt("Ingrese la dirección (opcional):");
+
+    try {
+      await fetchWithAuth('http://localhost:3001/api/hospitales', {
+        method: 'POST',
+        body: JSON.stringify({ nombre, direccion })
+      });
+      alert("¡Hospital creado exitosamente!");
+      loadHospitals(); // Recargar la lista
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
+  };
+
+  const handleDeleteHospital = async () => {
+    if (!selectedHospitalId) return;
+    const hospital = hospitals.find(h => h.id == selectedHospitalId);
+    
+    if (window.confirm(`⚠️ ¿ESTÁS SEGURO?\n\nVas a eliminar "${hospital.nombre}".\nEsto borrará también sus áreas y equipos.\nLos usuarios quedarán 'huerfanos' (sin hospital).`)) {
+      try {
+        await fetchWithAuth(`http://localhost:3001/api/hospitales/${selectedHospitalId}`, {
+          method: 'DELETE'
+        });
+        alert("Hospital eliminado.");
+        setSelectedHospitalId(''); // Limpiar selección
+        loadHospitals(); // Recargar lista
+      } catch (error) {
+        alert("Error al eliminar: " + error.message);
+      }
+    }
+  };
+
+  if (!stats) return <p style={{padding: 30, color: 'white'}}>Cargando datos del sistema...</p>;
 
   return (
     <div className="dashboard-page">
-      
-      {/* HEADER CON SELECTOR */}
-      <div className="dashboard-header-control">
+      <div className="dashboard-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
         <div>
-            <h1>Monitor de Red Hospitalaria</h1>
-            <p>Visualización de recursos en tiempo real</p>
+          <h1><FaHospital /> {stats.hospital}</h1>
+          <p>Monitor en Tiempo Real</p>
         </div>
         
-        <div className="hospital-selector">
-            <label>🏥 Visualizar Hospital:</label>
-            <select value={selectedHospitalId || ''} onChange={handleHospitalChange}>
-                {hospitals.map(h => (
-                    <option key={h.id} value={h.id}>
-                        {h.nombre_hospital} ({h.ciudad})
-                    </option>
-                ))}
-            </select>
+        {/* Controles de Hospital */}
+        <div className="hospital-controls" style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.05)', padding: '10px', borderRadius: '8px' }}>
+          <label style={{ fontWeight: 'bold', color: '#94a3b8' }}><FaBuilding/> Ver:</label>
+          
+          <select 
+            value={selectedHospitalId}
+            onChange={(e) => setSelectedHospitalId(e.target.value)}
+            style={{ padding: '8px', minWidth: '150px' }}
+          >
+            {hospitals.map(h => (
+              <option key={h.id} value={h.id}>{h.nombre}</option>
+            ))}
+          </select>
+
+          {/* Botones de Admin (Solo visibles si eres admin) */}
+          {isAdmin && (
+            <>
+              <button 
+                onClick={handleCreateHospital} 
+                title="Crear Nuevo Hospital"
+                style={{ background: '#10b981', border: 'none', color: 'white', padding: '8px', borderRadius: '4px', display: 'flex' }}
+              >
+                <FaPlus />
+              </button>
+              
+              <button 
+                onClick={handleDeleteHospital} 
+                title="Eliminar Hospital Actual"
+                style={{ background: '#ef4444', border: 'none', color: 'white', padding: '8px', borderRadius: '4px', display: 'flex' }}
+              >
+                <FaTrashAlt />
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      {/* CONTENIDO DINÁMICO */}
-      <h2 className="hospital-title">
-        <FaBuilding style={{marginRight: '10px'}}/> 
-        Estado de: <span className="highlight">{selectedHospitalName}</span>
-      </h2>
+      <h2 className="section-title">🚑 Estado de Áreas</h2>
+      <div className="dashboard-grid">
+        <div className="card-stat card-green">
+          <div className="icon"><FaHeartbeat /></div>
+          <div className="info"><h3>Disponibles</h3><p className="number">{stats.areasDisponibles}</p></div>
+        </div>
+        <div className="card-stat card-red">
+          <div className="icon"><FaProcedures /></div>
+          <div className="info"><h3>Ocupadas</h3><p className="number">{stats.areasOcupadas}</p></div>
+        </div>
+      </div>
 
-      {loading ? <p>Actualizando datos...</p> : (
-        <>
-            {/* SECCIÓN 1: ÁREAS CRÍTICAS */}
-            <div className="section-group">
-                <h3 className="section-title">🚑 Áreas Críticas y Camas</h3>
-                <div className="dashboard-grid">
-                    <DashboardCard 
-                        title="Áreas Disponibles" 
-                        value={stats.areasDisp}
-                        icon={<FaHeartbeat style={{ color: '#2ECC71' }} />} 
-                    />
-                    <DashboardCard 
-                        title="Áreas Ocupadas" 
-                        value={stats.areasOcup}
-                        icon={<FaProcedures style={{ color: '#E74C3C' }} />} 
-                    />
-                    <DashboardCard 
-                        title="Capacidad Total" 
-                        value={totalAreas}
-                        icon={<FaHospital style={{ color: '#3498DB' }} />} 
-                    />
-                </div>
-            </div>
-
-            {/* SECCIÓN 2: EQUIPOS MÉDICOS */}
-            <div className="section-group">
-                <h3 className="section-title">🩺 Inventario de Equipos</h3>
-                <div className="dashboard-grid">
-                    <DashboardCard 
-                        title="Equipos Listos" 
-                        value={stats.equiposDisp}
-                        icon={<FaStethoscope style={{ color: '#2ECC71' }} />} 
-                    />
-                    <DashboardCard 
-                        title="En Mantenimiento" 
-                        value={stats.equiposMaint}
-                        icon={<FaTools style={{ color: '#F39C12' }} />} 
-                    />
-                    <DashboardCard 
-                        title="Total Inventario" 
-                        value={totalEquipos}
-                        icon={<FaHospital style={{ color: '#9B59B6' }} />} 
-                    />
-                </div>
-            </div>
-        </>
-      )}
+      <h2 className="section-title">🩺 Estado de Equipos</h2>
+      <div className="dashboard-grid">
+        <div className="card-stat card-blue">
+          <div className="icon"><FaCheckCircle /></div>
+          <div className="info"><h3>Funcionales</h3><p className="number">{stats.equiposFuncionales}</p></div>
+        </div>
+        <div className="card-stat card-orange">
+          <div className="icon"><FaTools /></div>
+          <div className="info"><h3>En Mantenimiento</h3><p className="number">{stats.equiposMantenimiento}</p></div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,100 +1,248 @@
 /* src/styles/EquiposPage.css */
 
-.equipos-page h1 {
-  color: var(--text-color);
-  margin-bottom: 30px;
-  font-weight: 700;
+/* --- Layout Principal --- */
+.page-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #e2e8f0;
 }
 
-.equipos-table {
+/* --- Header y Filtros --- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.filter-box {
+  background: #1e293b;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.filter-box label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-box select {
+  background: transparent;
+  border: none;
+  color: #38bdf8; /* Azul neón */
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.filter-box select option {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+/* --- Paneles tipo Cristal (Glassmorphism) --- */
+.glass-panel {
+  background: #1e293b; /* Fallback */
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.form-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Formulario Compacto --- */
+.compact-form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.form-group.grow {
+  flex: 2; /* El nombre ocupa más espacio */
+}
+
+input, select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: white;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+}
+
+input:focus, select:focus {
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  height: 42px; /* Altura fija para alinearse con los inputs */
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* --- Tabla Moderna --- */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #1e293b;
+}
+
+.modern-table {
   width: 100%;
   border-collapse: collapse;
-  background-color: var(--card-bg);
-  box-shadow: 0 5px 20px var(--shadow-color);
-  border-radius: 12px;
-  overflow: hidden;
-  font-size: 15px;
-}
-
-.equipos-table thead {
-  background-color: #FAFAFB;
-  color: #555;
-  font-size: 14px;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-.equipos-table th,
-.equipos-table td {
-  padding: 18px 20px;
+  background: #1e293b;
   text-align: left;
-  border-bottom: 1px solid #EAEAEA;
 }
 
-.equipos-table tbody tr:hover {
-  background-color: #F4F7FC;
-}
-
-/* --- ESTILOS DE ESTADO --- */
-.status {
-  padding: 6px 12px;
-  border-radius: 15px;
+.modern-table th {
+  background: #0f172a;
+  padding: 1rem 1.5rem;
+  color: #94a3b8;
   font-weight: 600;
-  color: white;
-  font-size: 12px;
-  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #334155;
+}
+
+.modern-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+  color: #cbd5e1;
+  vertical-align: middle;
+}
+
+.modern-table tr:last-child td {
+  border-bottom: none;
+}
+
+.modern-table tr:hover {
+  background: #334155; /* Highlight al pasar mouse */
+}
+
+/* --- Elementos Visuales --- */
+.highlight-text {
+  color: #38bdf8; /* Azul claro para el hospital */
+  font-weight: 500;
+}
+
+.icon-subtle { color: #64748b; margin-right: 8px; }
+.icon-tiny { font-size: 0.8em; margin-right: 5px; opacity: 0.7; }
+
+.fw-bold { font-weight: 600; }
+.text-light { color: #fff; }
+.text-right { text-align: right; }
+
+/* Badges (Etiquetas de Estado) */
+.badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
   display: inline-block;
+  text-transform: capitalize;
 }
 
-/* src/styles/EquiposPage.css - AJUSTES PARA INVENTARIO */
+/* Estados específicos para Equipos */
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); } /* Funcional */
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); } /* Mantenimiento */
+.badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
 
-/* ... (Todos los estilos de tabla y status-disponible anteriores) ... */
-
-/* ESTADO EN MANTENIMIENTO */
-.status-en-mantenimiento { 
-    background-color: #3498DB; /* Azul */
-} 
-
-/* Botón para cambiar a Mantenimiento (Color Rojo en Quirofanos, Azul en Inventario) */
-.btn-mantenimiento {
-    background-color: #3498DB;
-    min-width: 180px; /* Un poco más ancho para el texto */
-    color: white;
+/* Botones de acción */
+.btn-icon {
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 1rem;
+  margin-left: 0.5rem;
 }
 
-.btn-mantenimiento:hover {
-    background-color: #2980b9;
-    transform: translateY(-1px);
+.btn-refresh { color: #94a3b8; }
+.btn-refresh:hover { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+.btn-danger { color: #94a3b8; }
+.btn-danger:hover { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: #64748b;
+  font-style: italic;
 }
 
-/* --- Estilos para el Formulario en el Modal (Reutilizamos la clase input-group) --- */
-
-.modal-content .input-group {
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-.modal-content .input-group label {
-    display: block; 
-    margin-bottom: 5px;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.modal-content .input-group input,
-.modal-content .input-group select {
+/* Responsive */
+@media (max-width: 768px) {
+  .compact-form {
+    flex-direction: column;
+  }
+  
+  .btn-primary {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #DDD;
-    border-radius: 6px;
-    box-sizing: border-box; 
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filter-box {
+    justify-content: space-between;
+  }
 }
-
-/* --- Estilos de Modal (Si no estaban en QuirofanosPage.css) --- */
-/* (Debes asegurarte de que los estilos .modal-backdrop y .modal-content de QuirofanosPage.css se hayan copiado o añadido a tu hoja de estilos principal si no están aquí). 
-Si ya copiaste el CSS de QuirofanosPage.css antes, esta parte no es necesaria. */
-
-.status-disponible { background-color: #2ECC71; } /* Verde */
-.status-ocupado { background-color: #E74C3C; } /* Rojo */
-.status-en-limpieza { background-color: #F39C12; } /* Naranja */
-.status-en-mantenimiento { background-color: #3498DB; } /* Azul */

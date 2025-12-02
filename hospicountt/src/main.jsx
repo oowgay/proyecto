@@ -1,14 +1,17 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import './index.css';
 
-// Importa tus páginas (reutilizamos los nombres de archivo)
+// 1. Importamos el diseño oscuro (Asegúrate de que esta ruta exista)
+import './styles/App.css'; 
+
+// Importa tus páginas
 import LoginPage from './pages/LoginPage.jsx';
 import MainLayout from './pages/MainLayout.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
-import QuirofanosPage from './pages/QuirofanosPage.jsx'; // Ahora gestiona Áreas Críticas
-import EquiposPage from './pages/EquiposPage.jsx';       // Ahora gestiona Inventario
+import QuirofanosPage from './pages/QuirofanosPage.jsx'; 
+import EquiposPage from './pages/EquiposPage.jsx';
+import AdminUsersPage from './pages/AdminUsersPage.jsx'; // Si tienes la página de usuarios
 
 const router = createBrowserRouter([
   {

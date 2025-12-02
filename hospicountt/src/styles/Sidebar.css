@@ -171,3 +171,28 @@
     padding: 12px 0;
     border: none; /* Opcional: quitar borde cuando es solo icono */
 }
+
+/* src/styles/Sidebar.css */
+
+/* ... (Estilos base iguales) ... */
+
+/* --- AJUSTES RESPONSIVOS --- */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%); /* Oculto a la izquierda por defecto */
+    width: 280px; /* Un poco más ancho en móvil para mejor tacto */
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0); /* Aparece deslizándose */
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5); /* Sombra fuerte para destacar */
+  }
+  
+  /* Botón cerrar más grande */
+  .close-sidebar-btn {
+    display: block;
+    padding: 10px;
+    font-size: 1.5rem;
+  }
+}

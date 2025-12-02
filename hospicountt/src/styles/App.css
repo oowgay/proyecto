@@ -1,42 +1,94 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* src/styles/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --- Paleta Dark Mode Profesional --- */
+  --bg-main: #0f172a;       /* Fondo base (Slate 900) */
+  --bg-panel: #1e293b;      /* Fondo paneles (Slate 800) */
+  --bg-hover: #334155;      
+  
+  --text-primary: rgb(0, 255, 242);  
+  --text-secondary: #94a3b8; 
+  
+  /* --- Colores de Acento --- */
+  --accent-primary: #3b82f6; /* Azul Royal */
+  --accent-hover: #2563eb;
+  
+  /* --- Estados --- */
+  --status-success: #10b981; 
+  --status-bg-success: rgba(16, 185, 129, 0.2);
+  
+  --status-danger: #ef4444;  
+  --status-bg-danger: rgba(239, 68, 68, 0.2);
+  
+  --status-warning: #f59e0b; 
+  --status-bg-warning: rgba(245, 158, 11, 0.2);
+
+  --border-color: #334155;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+
+  /* --- FONDO AVANZADO --- */
+  background-color: var(--bg-main);
+  
+  /* Capas de fondo:
+     1. Un degradado radial azul arriba al centro (Luz)
+     2. Cuadrícula fina (Grid)
+  */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    
+  /* Tamaño de la cuadrícula */
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: top center, center top, center top;
+  background-attachment: fixed; /* El fondo se queda quieto al hacer scroll */
+  
+  min-height: 100vh;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- Estilos Generales --- */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Scrollbar personalizada (estilo oscuro) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary); 
 }
 
-.card {
-  padding: 2em;
+/* Inputs globales (para que convinen con el fondo) */
+input, select {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
 }
 
-.read-the-docs {
-  color: #888;
+input:focus, select:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
 }
