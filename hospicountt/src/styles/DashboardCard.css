@@ -1,0 +1,40 @@
+/* src/styles/DashboardCard.css */
+.dashboard-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 5px 20px var(--shadow-color);
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+  font-size: 38px;
+  background-color: #F4F7FC;
+  padding: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-title {
+  margin: 0 0 5px 0;
+  color: #777;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.card-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-color);
+}

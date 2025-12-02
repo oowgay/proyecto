@@ -1,0 +1,100 @@
+/* src/styles/EquiposPage.css */
+
+.equipos-page h1 {
+  color: var(--text-color);
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.equipos-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+  box-shadow: 0 5px 20px var(--shadow-color);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.equipos-table thead {
+  background-color: #FAFAFB;
+  color: #555;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.equipos-table th,
+.equipos-table td {
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.equipos-table tbody tr:hover {
+  background-color: #F4F7FC;
+}
+
+/* --- ESTILOS DE ESTADO --- */
+.status {
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-weight: 600;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* src/styles/EquiposPage.css - AJUSTES PARA INVENTARIO */
+
+/* ... (Todos los estilos de tabla y status-disponible anteriores) ... */
+
+/* ESTADO EN MANTENIMIENTO */
+.status-en-mantenimiento { 
+    background-color: #3498DB; /* Azul */
+} 
+
+/* Botón para cambiar a Mantenimiento (Color Rojo en Quirofanos, Azul en Inventario) */
+.btn-mantenimiento {
+    background-color: #3498DB;
+    min-width: 180px; /* Un poco más ancho para el texto */
+    color: white;
+}
+
+.btn-mantenimiento:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+/* --- Estilos para el Formulario en el Modal (Reutilizamos la clase input-group) --- */
+
+.modal-content .input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.modal-content .input-group label {
+    display: block; 
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.modal-content .input-group input,
+.modal-content .input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #DDD;
+    border-radius: 6px;
+    box-sizing: border-box; 
+}
+
+/* --- Estilos de Modal (Si no estaban en QuirofanosPage.css) --- */
+/* (Debes asegurarte de que los estilos .modal-backdrop y .modal-content de QuirofanosPage.css se hayan copiado o añadido a tu hoja de estilos principal si no están aquí). 
+Si ya copiaste el CSS de QuirofanosPage.css antes, esta parte no es necesaria. */
+
+.status-disponible { background-color: #2ECC71; } /* Verde */
+.status-ocupado { background-color: #E74C3C; } /* Rojo */
+.status-en-limpieza { background-color: #F39C12; } /* Naranja */
+.status-en-mantenimiento { background-color: #3498DB; } /* Azul */

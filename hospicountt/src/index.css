@@ -1,0 +1,23 @@
+/* src/index.css */
+:root {
+  /* Paleta de Colores Principal */
+  --primary-color: #4A90E2; /* Un azul más suave */
+  --secondary-color: #F5A623; /* Naranja para alertas o estados */
+  --background-color: #F4F7FC; /* Gris muy claro para el fondo */
+  --sidebar-bg: #FFFFFF; /* Sidebar blanca */
+  --sidebar-text: #4A4A4A; /* Texto oscuro para la sidebar */
+  --text-color: #333333; /* Texto principal */
+  --card-bg: #FFFFFF;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif; /* <-- Aplicamos la nueva fuente */
+  background-color: var(--background-color);
+  color: var(--text-color);
+}

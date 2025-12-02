@@ -1,0 +1,227 @@
+/* src/styles/QuirofanosPage.css - CÓDIGO CSS FINAL Y CONSOLIDADO */
+
+.quirofanos-page h1 {
+  color: var(--text-color);
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+/* --- ESTILOS BASE DE TABLA --- */
+.quirofanos-table {
+  width: 100%;
+  border-collapse: collapse; 
+  background-color: var(--card-bg);
+  box-shadow: 0 5px 20px var(--shadow-color);
+  border-radius: 12px;
+  overflow: hidden; 
+  font-size: 15px;
+}
+
+.quirofanos-table thead {
+  background-color: #FAFAFB;
+  color: #555;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.quirofanos-table th,
+.quirofanos-table td {
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.quirofanos-table tbody tr:hover {
+  background-color: #F4F7FC;
+}
+
+/* --- ESTILOS DE ESTADO Y BOTONES DE ACCIÓN --- */
+.status {
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-weight: 600;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  display: inline-block;
+}
+
+.status-disponible { background-color: #2ECC71; } /* Verde */
+.status-ocupado { background-color: #E74C3C; } /* Rojo */
+
+/* Base del botón de acción */
+.btn-accion {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 20px; 
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 160px; /* Ancho fijo para toggle */
+}
+
+/* Estilo para el botón de toggle OCUPAR (rojo) */
+.btn-ocupar {
+  background-color: #e63946; 
+}
+
+/* Estilo para el botón de toggle LIBERAR (verde) */
+.btn-liberar {
+  background-color: #2a9d8f; 
+}
+
+.btn-ocupar:hover, .btn-liberar:hover {
+    transform: translateY(-1px);
+}
+
+/* --- Gestión Local (Header y Botón Añadir) --- */
+.local-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.local-management-header h2 {
+    margin: 0;
+}
+
+.btn-add-new {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    min-width: 0; /* Anula min-width para el botón corto */
+}
+
+.btn-add-new:hover {
+    background-color: #357ABD;
+}
+
+/* --- Botones de Ícono de Eliminar en la Tabla --- */
+.action-cell {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-delete-icon {
+    background-color: transparent;
+    color: #E74C3C; /* Rojo de alerta */
+    border: 1px solid #E74C3C;
+    padding: 8px; 
+    min-width: 0;
+    width: 38px; /* Tamaño fijo para el círculo */
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-delete-icon:hover {
+    background-color: #E74C3C;
+    color: white;
+}
+
+/* --- ESTILOS PARA EL MODAL DE CONFIRMACIÓN --- */
+
+/* Fondo oscuro */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; 
+}
+
+/* Contenido del modal */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-content h3 {
+    color: #e63946; 
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-top: 20px; 
+}
+
+/* Estilo para el botón de eliminar del MODAL */
+.btn-delete {
+    background-color: #E74C3C;
+    color: white;
+    min-width: 120px;
+}
+
+
+/* --- Estilos para el Formulario en el Modal (Arreglo de INPUTS) --- */
+.modal-content .input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.modal-content .input-group label {
+    display: block; 
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.modal-content .input-group input,
+.modal-content .input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #DDD;
+    border-radius: 6px;
+    box-sizing: border-box; /* Fundamental para que el ancho sea 100% y no se desborde */
+}
+
+/* --- Estilos de Consulta en Red --- */
+.search-section {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-form select {
+    padding: 10px;
+    border-radius: 6px;
+    flex-grow: 1;
+}

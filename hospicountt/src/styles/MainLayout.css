@@ -1,0 +1,11 @@
+/* src/styles/MainLayout.css */
+.main-layout {
+  display: flex;
+}
+.content {
+  flex-grow: 1; /* Ocupa el resto del espacio */
+  padding: 20px;
+  height: 100vh;
+  overflow-y: auto; /* Permite scroll si el contenido es largo */
+  background-color: #ecf0f1; /* Un gris muy claro */
+}
