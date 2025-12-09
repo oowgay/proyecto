@@ -63,7 +63,7 @@
   border: none;
   border-radius: 8px;
   background-color: var(--primary-color);
-  color: white;
+  color: rgb(255, 255, 255);
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -71,6 +71,6 @@
 }
 
 .login-button:hover {
-  background-color: #357ABD;
+  background-color: #35bd84;
   transform: translateY(-2px);
 }

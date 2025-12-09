@@ -1,52 +1,54 @@
 /* src/styles/MainLayout.css */
 
+/* Reset básico para evitar problemas de ancho */
+* {
+  box-sizing: border-box;
+}
+
 .main-layout {
   display: flex;
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
+  background-color: #0f172a; /* Color de fondo oscuro */
   position: relative;
-  /* Fondo base para evitar huecos blancos */
-  background-color: #0f172a; 
 }
 
-/* --- CONTENIDO PRINCIPAL --- */
+/* --- CONTENIDO PRINCIPAL (La clave está aquí) --- */
 .main-content {
-  /* CLAVE: Este margen debe ser IGUAL al ancho del Sidebar (260px) */
-  margin-left: 260px;
+  /* 1. Mover el contenido a la derecha para dejar espacio al menú fijo */
+  margin-left: 260px !important; /* ¡Forzamos el espacio! */
   
-  /* El ancho es el 100% menos el espacio del menú */
-  width: calc(100% - 260px);
+  /* 2. Calcular el ancho restante */
+  width: calc(100% - 260px) !important;
   
-  /* Espaciado interno */
+  /* 3. Espaciado interno */
   padding: 40px;
   
-  /* Asegura que el fondo oscuro cubra toda la pantalla */
+  /* Estilo */
+  background-color: transparent;
+  color: #f8fafc;
   min-height: 100vh;
-  background-color: transparent; /* Deja ver el fondo "Grid" del body */
-  color: #f8fafc; /* Texto blanco suave */
-  
-  /* Animación suave si el menú cambia de tamaño */
-  transition: margin-left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), width 0.3s ease;
+  transition: margin-left 0.3s ease, width 0.3s ease;
 }
 
-/* Botón de Menú (Solo visible en Móvil) */
+/* Botón de Menú (Solo móvil) */
 .mobile-menu-btn {
-  display: none; 
+  display: none; /* Oculto en PC */
   position: fixed;
   top: 15px;
   left: 15px;
   z-index: 1100;
   background-color: #1e293b;
   border: 1px solid #334155;
-  color: #f8fafc;
+  color: #fff;
   padding: 10px;
   border-radius: 8px;
+  cursor: pointer;
   font-size: 1.2rem;
   box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-  cursor: pointer;
 }
 
-/* Fondo oscuro (Overlay) para móvil */
+/* Fondo oscuro al abrir menú en móvil */
 .sidebar-overlay {
   display: none;
   position: fixed;
@@ -54,31 +56,29 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7); /* Oscurece el fondo */
+  background-color: rgba(0, 0, 0, 0.7);
   z-index: 999;
-  backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
 }
 
-/* --- ADAPTACIÓN A TABLETS Y CELULARES (< 1024px) --- */
+/* --- MODO MÓVIL Y TABLET (Pantallas menores a 1024px) --- */
 @media (max-width: 1024px) {
   
   .main-content {
-    /* En pantallas chicas, el menú se esconde, así que quitamos el margen */
-    margin-left: 0;
-    width: 100%;
+    /* En móvil el menú se esconde, así que quitamos el margen */
+    margin-left: 0 !important;
+    width: 100% !important;
     padding: 20px;
-    padding-top: 80px; /* Dejamos espacio arriba para el botón de menú */
+    padding-top: 80px; /* Espacio para el botón de menú */
   }
 
-  /* Mostrar botón hamburguesa */
   .mobile-menu-btn {
-    display: flex;
+    display: flex; /* Mostrar botón */
     align-items: center;
     justify-content: center;
   }
 
-  /* Mostrar overlay cuando el menú está abierto */
-  .sidebar-overlay.active {
-    display: block;
+  .sidebar-overlay {
+    display: block; /* Activar overlay si se requiere */
   }
 }

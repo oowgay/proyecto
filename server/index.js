@@ -73,13 +73,23 @@ app.get("/api/hospitales", verifyToken, (req, res) => {
 });
 
 app.post("/api/hospitales", verifyToken, (req, res) => {
-  if (req.user.rol !== 'admin') return res.status(403).json({ message: "Solo admin" });
-  const { nombre, direccion } = req.body;
-  db.query("INSERT INTO hospitales (nombre, direccion) VALUES (?, ?)", [nombre, direccion || ''], (err, result) => {
-    if (err) return res.status(500).send(err);
-    res.json({ message: "Hospital creado", id: result.insertId });
+  if (req.user.rol !== 'admin') return res.status(403).json({ message: "Requiere rol de Administrador" });
+  
+  // Recibimos todos los datos nuevos
+  const { nombre, direccion, ciudad, telefono, tipo } = req.body;
+  
+  const sql = "INSERT INTO hospitales (nombre, direccion, ciudad, telefono, tipo) VALUES (?, ?, ?, ?, ?)";
+  
+  db.query(sql, [nombre, direccion, ciudad, telefono, tipo], (err, result) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).send("Error al crear hospital");
+    }
+    res.json({ message: "Hospital creado exitosamente", id: result.insertId });
   });
 });
+
+
 
 app.delete("/api/hospitales/:id", verifyToken, (req, res) => {
   if (req.user.rol !== 'admin') return res.status(403).json({ message: "Solo admin" });

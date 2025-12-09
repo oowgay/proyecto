@@ -14,8 +14,8 @@ function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const handleLogout = () => {
-    console.log('Cerrando sesión...');
-    localStorage.clear(); 
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
     navigate('/');
   };
 
@@ -35,7 +35,7 @@ function Sidebar() {
              <FaBars />
            </button>
         </div>
-        {!isCollapsed && <small className="subtitle">Admin v3.0</small>}
+        {!isCollapsed && <small className="subtitle">Proyecto</small>}
       </div>
 
       <ul className="sidebar-menu">

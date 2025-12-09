@@ -105,12 +105,12 @@
 }
 
 .sidebar-menu a:hover {
-  background-color: #F4F7FC;
+  background-color: #315593;
   color: var(--primary-color);
 }
 
 .sidebar-menu a.active {
-  background-color: #F4F7FC;
+  background-color: #39abe9;
   color: var(--primary-color);
   border-left: 4px solid var(--primary-color);
 }
@@ -148,8 +148,8 @@
 .logout-button {
   width: 100%;
   padding: 12px;
-  background-color: #FFFFFF;
-  border: 1px solid #E74C3C;
+  background-color: #000000;
+  border: 1px solid #150402;
   color: #E74C3C;
   border-radius: 8px;
   cursor: pointer;
@@ -163,7 +163,7 @@
 
 .logout-button:hover {
   background-color: #E74C3C;
-  color: white;
+  color: rgb(255, 255, 255);
 }
 
 /* Ajuste del botón logout al colapsar */
@@ -195,4 +195,195 @@
     padding: 10px;
     font-size: 1.5rem;
   }
+}
+
+/* src/styles/Sidebar.css */
+
+/* --- CONTENEDOR PRINCIPAL (Fijo y Oscuro) --- */
+.sidebar {
+  /* Fijo para que no se mueva al hacer scroll */
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  
+  /* Dimensiones */
+  width: 260px;
+  height: 100vh;
+  
+  /* Estilo Visual Dark Mode */
+  background-color: #020617; /* Negro azulado elegante */
+  border-right: 1px solid #1e293b; /* Borde sutil */
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.5);
+  z-index: 1000; /* Siempre encima */
+  
+  /* Organización */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- HEADER (Logo) --- */
+.sidebar-header {
+  padding: 30px 25px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid #1e293b;
+  text-align: center;
+  flex-shrink: 0; /* No se aplasta */
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  color: #f8fafc; /* Blanco brillante */
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  /* Efecto de texto degradado azul */
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.user-role-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #60a5fa; /* Azul neón */
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* --- NAVEGACIÓN (Scrollable) --- */
+.sidebar-nav {
+  flex: 1; /* Ocupa el espacio disponible */
+  padding: 20px 0;
+  overflow-y: auto; /* Permite scroll interno si el menú es largo */
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Scrollbar fina y oscura */
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb { background-color: #334155; border-radius: 4px; }
+
+/* Botones del Menú */
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  color: #94a3b8; /* Gris suave */
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent; /* Línea invisible */
+}
+
+.nav-item svg {
+  margin-right: 15px;
+  font-size: 1.2rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+/* Hover (Pasar mouse) */
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+}
+
+.nav-item:hover svg {
+  opacity: 1;
+}
+
+/* Activo (Página actual) */
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+  color: #60a5fa; /* Azul activo */
+  border-left-color: #3b82f6; /* Línea azul */
+}
+
+.nav-item.active svg {
+  color: #3b82f6;
+  opacity: 1;
+}
+
+/* Enlace especial Admin */
+.admin-link {
+  margin-top: 15px;
+  color: #fca5a5 !important; /* Rojo suave */
+}
+.admin-link:hover {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  color: #fecaca !important;
+}
+
+/* --- FOOTER (Botón Salir) --- */
+.logout-btn {
+  margin-top: auto; /* Empuja al fondo */
+  padding: 18px 25px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #1e293b;
+  color: #ef4444; /* Rojo alerta */
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.logout-btn svg { margin-right: 10px; }
+
+.logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+/* Botón cerrar (Solo móvil) */
+.close-sidebar-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* --- RESPONSIVE (< 1024px) --- */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%); /* Oculto a la izquierda */
+    width: 280px;
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0); /* Deslizar hacia adentro */
+    box-shadow: 10px 0 50px rgba(0, 0, 0, 0.8);
+  }
+
+  .close-sidebar-btn {
+    display: block; /* Mostrar la X */
+  }
+  /* src/styles/Sidebar.css */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px; /* <--- DEBE SER 260px */
+  /* ... resto de estilos ... */
+  z-index: 1000;
+}
 }
